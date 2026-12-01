@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Brenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--kraft:#c39a72;--paper:#fffaf3;--ink:#3a2119;--brown:#7a4a32;--pink:#f6c4d0;--rose:#e27f9a;--orange:#e0793a;--gold:#f2c14e;--green:#6f8f4e}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--kraft);background-image:radial-gradient(#ffffff1c 1px,transparent 1.2px),radial-gradient(#5a341e1a 1px,transparent 1.2px),linear-gradient(180deg,#cfa780,#b88d65);background-size:7px 7px,11px 11px,100% 100%;background-attachment:fixed;color:var(--ink);font:18px/1.5 "Patrick Hand",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:26px max(4vw,14px) 44px;position:relative;z-index:1}
+.tape{position:absolute;width:86px;height:24px;background:repeating-linear-gradient(45deg,#f6c4d0cc 0 7px,#fbe1e7cc 7px 14px);box-shadow:0 1px 2px #0002}
+.note{position:relative;background:var(--paper);padding:22px 20px 18px;border-radius:3px 6px 4px 8px;transform:rotate(-1.2deg);box-shadow:0 8px 18px #4a2a1840;text-align:center}
+.note .tape{top:-11px;left:50%;margin-left:-43px;transform:rotate(3deg)}
+.note p{margin:0}
+.to{font:500 22px/1 Caveat,cursive;color:var(--brown)}
+h1{font:700 clamp(46px,14vw,64px)/1 Caveat,cursive;margin:2px 0 4px;color:var(--rose);text-wrap:balance}
+.sub{font-size:17px;color:var(--brown)}
+.count{margin-top:8px!important;font:700 23px/1.1 Caveat,cursive}
+.count b{color:var(--orange)}
+.doodle{position:absolute;width:44px;height:44px;opacity:.9}
+.garland{display:block;width:100%;height:auto;margin:8px 0 2px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 10px;padding:6px 2px}
+.door{appearance:none;border:0;cursor:pointer;aspect-ratio:1;position:relative;display:grid;place-items:center;padding:0;font:700 clamp(28px,8vw,40px)/1 Caveat,cursive;color:var(--ink);border-radius:4px 9px 5px 11px;transform:rotate(var(--r));box-shadow:0 3px 5px #4a2a1855;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.door::before{content:"";position:absolute;top:-7px;left:50%;width:56%;height:13px;margin-left:-28%;background:var(--t);opacity:.85;transform:rotate(-4deg);box-shadow:0 1px 1px #0002}
+.door:active{transform:rotate(var(--r)) scale(.93)}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.c0{background:var(--pink);--t:#fffaf3}
+.c1{background:var(--paper);--t:#f6c4d0}
+.c2{background:#f1b27a;--t:#fff2c9}
+.c3{background:#8a5a3e;color:#ffe7ec;--t:#f6c4d0}
+.door.today{outline:3px dashed var(--orange);outline-offset:4px;animation:wig 2.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -1)) scale(1.04)}}
+.door.open{background:#fff;padding:4px 4px 14px;border-radius:2px;color:var(--brown)}
+.door.open img,.door.open svg{width:100%;height:100%;object-fit:cover;display:block;border-radius:1px}
+.door.open svg{padding:14%;background:#fbf1e8}
+.door.open .mini{position:absolute;bottom:0;left:0;right:0;font:700 13px/14px Caveat,cursive;text-align:center}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:rotate(var(--r)) translateX(-4px)}75%{transform:rotate(var(--r)) translateX(4px)}}
+.hint{text-align:center;font-size:17px;margin:16px 0 0;color:#3a2119}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:14px 0 0;padding:10px 12px;list-style:none;font-size:16px;background:#fffaf3cc;border-radius:6px;transform:rotate(.6deg)}
+.legend li{display:flex;align-items:center;gap:5px}
+.legend svg{width:22px;height:22px}
+footer{text-align:center;margin-top:24px;font:700 26px/1.2 Caveat,cursive;color:var(--paper);text-shadow:0 1px 2px #4a2a1880}
+/* hoja de cuaderno */
+.veil{position:fixed;inset:0;background:#2a160dcc;display:grid;place-items:center;padding:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.card{width:min(460px,100%);max-height:90vh;overflow:auto;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 30px,#e27f9a66 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 31px,#9cc1d855 31px 32px);background-attachment:local;border-radius:4px 8px 6px 10px;padding:18px 18px 22px 44px;position:relative;box-shadow:0 30px 60px #000a;transform:translateY(16px) rotate(-1deg);transition:transform .3s}
+.veil.on .card{transform:rotate(-.6deg)}
+.close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:44px;height:44px;border:0;border-radius:50%;background:#fffaf3e6;color:var(--brown);font:700 30px/1 Caveat,cursive;cursor:pointer;z-index:2}
+.close:focus-visible{outline:3px solid var(--rose)}
+.meta{margin:0;font:500 20px/32px Caveat,cursive;color:var(--brown)}
+.card h2{font:700 36px/1.05 Caveat,cursive;margin:0 0 10px;color:var(--rose);text-wrap:balance}
+.pics{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px -18px 14px -30px;padding:16px 18px 12px 30px;scrollbar-width:none}
+.pics::-webkit-scrollbar{display:none}
+.pol{flex:0 0 auto;width:min(78%,300px);scroll-snap-align:center;background:#fff;padding:9px 9px 6px;box-shadow:0 6px 14px #4a2a1840;position:relative;transform:rotate(var(--r));margin:0}
+.pics .pol:only-child{margin-inline:auto}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f0e4d8}
+.pol figcaption{font:700 21px/30px Caveat,cursive;text-align:center;color:var(--brown)}
+.pol .tape{top:-10px;left:50%;margin-left:-43px;transform:rotate(-3deg)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:4px 0 14px}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:3px solid #fff;box-shadow:0 1px 3px #0003}
+.mosaic img:nth-child(odd){transform:rotate(-2deg)}.mosaic img:nth-child(even){transform:rotate(2deg)}
+.swipe{font:500 18px/1 Caveat,cursive;color:var(--brown);text-align:center;margin:-8px 0 8px}
+.msg{font:500 25px/32px Caveat,cursive;margin:0;white-space:pre-line}
+.sign{font:700 28px/32px Caveat,cursive;text-align:right;color:var(--rose);margin:8px 0 0}
+.card.vale{background-image:none;background-color:#fff3e4;border:2px dashed var(--orange)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--paper);color:var(--ink);font:700 22px/1.1 Caveat,cursive;padding:12px 20px;border-radius:6px;box-shadow:0 10px 24px #0005;opacity:0;transition:.25s;z-index:30;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
+.fall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fall i{position:absolute;top:-30px;animation:caer linear infinite}
+.fall i svg{width:100%;height:100%;display:block}
+.fall b{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fffaf3;opacity:.8;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(50px,112vh) rotate(600deg)}}
+@media (prefers-reduced-motion:reduce){.fall{display:none}.door.today{animation:none}.card,.veil,.toast{transition:none}}
+@media (max-width:380px){.grid{gap:10px 7px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-fresa" viewBox="0 0 40 40"><path d="M20 37C10 30 6 22 7 15c1-5 7-7 13-6 6-1 12 1 13 6 1 7-3 15-13 22z" fill="#d9425a"/><path d="M11 9c3 2 6 1 9-3 3 4 6 5 9 3-1 4-5 5-9 4-4 1-8 0-9-4z" fill="#5f9e55"/><g fill="#ffe3a8"><circle cx="14" cy="17" r="1"/><circle cx="20" cy="16" r="1"/><circle cx="26" cy="17" r="1"/><circle cx="17" cy="23" r="1"/><circle cx="23" cy="23" r="1"/><circle cx="20" cy="29" r="1"/></g></symbol>
+  <symbol id="i-sol" viewBox="0 0 40 40"><g fill="#f5b83d"><ellipse cx="20" cy="8" rx="4" ry="7"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(45 20 20)"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(90 20 20)"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(135 20 20)"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(180 20 20)"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(225 20 20)"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(270 20 20)"/><ellipse cx="20" cy="8" rx="4" ry="7" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="7.5" fill="#6b3f2a"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 40 40"><path d="M20 34S6 25 6 15a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 10-14 19-14 19z" fill="#e27f9a"/><path d="M11 13a4 4 0 0 1 5-3" stroke="#fff9" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 40 40"><g fill="#7a4a32"><ellipse cx="12" cy="31" rx="5.5" ry="4.2" transform="rotate(-18 12 31)"/><ellipse cx="29" cy="27" rx="5.5" ry="4.2" transform="rotate(-18 29 27)"/><rect x="15.5" y="8" width="2.6" height="23"/><rect x="32.4" y="4.5" width="2.6" height="23"/><path d="M15.5 8L35 4.5v5.5L15.5 13.5z"/></g></symbol>
+  <symbol id="i-vale" viewBox="0 0 40 40"><path d="M4 11h32v6a3 3 0 0 0 0 6v6H4v-6a3 3 0 0 0 0-6z" fill="#e0793a"/><path d="M27 12v16" stroke="#fff3e4" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M15 17.5c1.6-2.4 5-.8 3.4 1.8L15 23l-3.4-3.7c-1.6-2.6 1.8-4.2 3.4-1.8z" fill="#fff3e4"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="21" rx="4" fill="#7a4a32"/><rect x="14" y="8" width="12" height="6" rx="2" fill="#7a4a32"/><circle cx="20" cy="22.5" r="6.5" fill="#fffaf3"/><circle cx="20" cy="22.5" r="4" fill="#e27f9a"/></symbol>
+  <symbol id="i-hoja" viewBox="0 0 40 40"><path d="M20 3l3 8 6-4-1 8 8-1-5 6 6 4-8 2 2 7-7-3-1 8h-2l-1-8-7 3 2-7-8-2 6-4-5-6 8 1-1-8 6 4z" fill="currentColor"/><path d="M20 12v27" stroke="#0003" stroke-width="1.4"/></symbol>
+</svg>
+
+<div class="fall" id="fall" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="note">
+    <span class="tape"></span>
+    <p class="to">diciembre 2026 · para:</p>
+    <h1>Brenda</h1>
+    <p class="sub">tu calendario de adviento, hecho a mano por Santi</p>
+    <p class="count" id="count">una puertita por día hasta Navidad</p>
+    <svg class="doodle" style="left:10px;top:12px" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 36C10 27 6 20 9 14c3-5 10-4 13 2 3-6 10-7 13-2 3 6-1 13-13 22z" fill="none" stroke="#e27f9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="doodle" style="right:8px;top:12px;color:#e0793a" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-hoja"/></svg>
+  </header>
+
+  <svg class="garland" viewBox="0 0 360 64" role="img" aria-label="Guirnalda de foquitos y hojas de otoño">
+    <path d="M4 10 Q90 46 180 22 T356 12" fill="none" stroke="#3a2119" stroke-width="1.8" stroke-linecap="round"/>
+    <g stroke="#3a2119" stroke-width="1.2">
+      <line x1="34" y1="22" x2="34" y2="30"/><line x1="72" y1="30" x2="72" y2="38"/><line x1="112" y1="33" x2="112" y2="41"/><line x1="152" y1="28" x2="152" y2="36"/><line x1="196" y1="20" x2="196" y2="28"/><line x1="236" y1="14" x2="236" y2="22"/><line x1="280" y1="12" x2="280" y2="20"/><line x1="322" y1="12" x2="322" y2="20"/>
+    </g>
+    <g><ellipse cx="34" cy="36" rx="5" ry="7" fill="#f2c14e"/><ellipse cx="112" cy="47" rx="5" ry="7" fill="#e27f9a"/><ellipse cx="196" cy="34" rx="5" ry="7" fill="#6f8f4e"/><ellipse cx="280" cy="26" rx="5" ry="7" fill="#f2c14e"/></g>
+    <use href="#i-hoja" x="58" y="34" width="28" height="28" style="color:#e0793a"/>
+    <use href="#i-hoja" x="138" y="32" width="28" height="28" style="color:#b5562b"/>
+    <use href="#i-hoja" x="222" y="18" width="28" height="28" style="color:#d99a2b"/>
+    <use href="#i-hoja" x="308" y="16" width="28" height="28" style="color:#e0793a"/>
+  </svg>
+
+  <div class="grid" id="grid" aria-label="Puertitas del calendario"></div>
+  <p class="hint">Toca la puertita de hoy. Las que ya abriste se vuelven fotito.</p>
+
+  <ul class="legend" aria-label="Qué hay detrás de cada puertita">
+    <li><svg><use href="#i-corazon"/></svg>carta</li>
+    <li><svg><use href="#i-foto"/></svg>recuerdo</li>
+    <li><svg><use href="#i-fresa"/></svg>un guiño</li>
+    <li><svg><use href="#i-nota"/></svg>canción</li>
+    <li><svg><use href="#i-vale"/></svg>vale por…</li>
+    <li><svg><use href="#i-sol"/></svg>pregunta</li>
+  </ul>
+
+  <footer>con todo mi amor, Santi</footer>
+</div>
+
+<div class="veil" id="veil" aria-hidden="true">
+  <article class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="ct">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <p class="meta" id="cmeta"></p>
+    <h2 id="ct"></h2>
+    <div id="cpics"></div>
+    <p class="msg" id="cmsg"></p>
+    <p class="sign" id="csign"></p>
+  </article>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const FIRMA = 'Santi';
+const ANIO = 2026;
+
+// fecha de cada foto (fotos/f00.jpg … f26.jpg)
+const FECHA = ['', '12 oct', '27 oct', '7 nov', '7 nov', '7 nov', '14 nov', '16 nov', '16 nov', '18 nov', '23 nov', '23 nov', '23 nov', '23 nov', '23 nov', '23 nov', '23 nov', '17 oct', '6 nov', '21 nov', '21 nov', '21 nov', '21 nov', '22 nov', '27 nov', '30 nov', '30 nov'];
+
+// k: carta · recuerdo · mencion · musica · vale · pregunta   f: fotos del día
+const DIAS = {
+  1:{k:'carta',f:[26],t:'Hola, Brenda',m:'Este calendario lo hice yo, puertita por puertita, para que diciembre te dure un poquito más.\nSon 25 días hasta Navidad. En cada uno hay algo de nosotros: fotos de este otoño, cosas que me encantan de ti y uno que otro vale para cobrar.\nÚnica regla: nada de abrir antes de tiempo. (Sí, ya sé que lo vas a intentar.)',firma:true},
+  2:{k:'mencion',f:[],t:'Tu temporada favorita',m:'Te encanta el otoño y te encanta la Navidad, así que armé esto justo en medio de las dos.\nNuestro otoño va a ir saliendo puertita por puertita, y al final llegamos a Navidad.\nPara empezar bien: hoy desayuna Lucky Charms (prometo no robarte los malvaviscos… bueno, solo uno) y de postre una mandarina, que huele a diciembre y, no sé por qué, a ti.'},
+  3:{k:'carta',f:[24],t:'Tu esferita',m:'Esta esfera me la diste tú, y desde ese día tiene un lugar especial conmigo.\nGracias por ese detalle, de verdad. Cada vez que la veo me acuerdo de que pensaste en mí, y eso me alegra el día entero.\nY como adentro hay un bosquecito verde… casi Forks: hoy el plan es Crepúsculo, cobija y algo calientito. Yo pongo las palomitas.',firma:true},
+  4:{k:'vale',f:[],t:'Vale por un ramo',m:'Canjeable por un ramo de girasoles, gerberas u hortensias.\n(O de las tres. No soy codo.)\nVálido cualquier día. No caduca.'},
+  5:{k:'mencion',f:[20],t:'Tus horquillas',m:'Tienes una horquilla para cada ocasión y todas te quedan perfectas.\nEsta estrellita roja es de mis favoritas. Te tomé la foto nada más para tenerla.'},
+  6:{k:'musica',f:[18],t:'De cerquita',m:'Esa mirada de cerquita, por encima de los lentes.\nTarea de hoy: escucha Grace de Jeff Buckley completo, con audífonos y los ojos cerrados. Cuando llegue Lover, You Should\'ve Come Over, acuérdate de que yo siempre llego.'},
+  7:{k:'recuerdo',f:[4,2],t:'Galletas de jengibre',m:'7 de noviembre: decorando galletas de jengibre, con betún por todos lados.\nY el monito de jengibre dibujado es la prueba de que a nosotros la Navidad nos empezó desde octubre.'},
+  8:{k:'mencion',f:[3,5],t:'Casi Hogwarts',m:'Ese día el centro comercial parecía Hogwarts: velas colgando y cartas por todo el techo, como cuando le llegan a Harry.\nNomás faltaron las cervezas de mantequilla. Esas quedan pendientes.'},
+  9:{k:'musica',f:[19],t:'Modo Lana',m:'Tú con tu abrigo, de noche, entre luces de Navidad: esta foto parece canción de Lana del Rey.\nHoy tu soundtrack: Video Games, Young and Beautiful y Summertime Sadness, aunque sea diciembre.'},
+  10:{k:'vale',f:[23],t:'Vale por otra aventura',m:'¿Te acuerdas del caballo del 22 de noviembre?\nEste vale es por otra salida así: tú escoges a dónde, yo te sigo y te tomo fotos bonitas.'},
+  11:{k:'carta',f:[25],t:'Cinco cosas',m:'Cinco cosas que me encantan de ti, sin orden, porque todas van primero:\ncómo te ríes cuando algo te da mucha risa;\ntus horquillas;\nque te emocionas con las cosas pequeñitas;\nque me escuchas de verdad;\ny cómo se te ve el sol en el pelo, como en esta foto.',firma:true},
+  12:{k:'carta',f:[1],t:'Nuestra primera cita',m:'12 de octubre: nuestra primera cita oficial. Café, abrazados y con cara de felices.\nHoy se cumplen dos meses de esa tarde, y todavía me acuerdo de lo nervioso y lo contento que estaba.\nPara verla con música: pon M.A.I de Milo J y luego Bajo de la piel. Me dices cuál te gustó más.',firma:true},
+  13:{k:'mencion',f:[14],t:'Tu número',m:'El 13 es tu número: naciste un 13 de mayo y faltan {N} días para tu cumple (sí, los estoy contando).\nMientras tanto, como en el País de las Maravillas: ¡feliz no-cumpleaños! Hoy toca postre de fresas con chocolate, café y rosa, como tus colores.\nY esta cara… nunca me voy a cansar de esta cara.'},
+  14:{k:'recuerdo',f:[6,12],t:'De la mano',m:'14 y 23 de noviembre: tu mano en la mía, con las uñas de otro color cada vez.\nSi algún día no sabes dónde poner tu mano, ya sabes dónde.'},
+  15:{k:'vale',f:[7],t:'Vale por un abrazo',m:'Vale por un abrazo largo, como el de esta foto: diez minutos, sin celular, sin prisa y sin soltarte primero.\nCanjeable cuando quieras, las veces que quieras.'},
+  16:{k:'mencion',f:[8],t:'Flores que hablan',m:'En el País de las Maravillas hay un jardín donde las flores hablan.\nSi estas pudieran, seguro dirían que el rosa es tu color. No son girasoles, gerberas ni hortensias, pero cuando las vi pensé en ti.'},
+  17:{k:'carta',f:[17],t:'¡Feliz 2 meses!',m:'Hoy cumplimos 2 meses de novios.\nEl 17 de octubre empezó todo, y estos anillos son la prueba. Dos meses que se me han ido rapidísimo y que, al mismo tiempo, se sienten como si te conociera de siempre.\nGracias por escogerme. Yo te escogería otra vez, todos los días.',firma:true},
+  18:{k:'recuerdo',f:[9],t:'El encendido del árbol',m:'Esta foto es del día que fuimos a ver el encendido del árbol en la plaza. Para mí fue muy especial.\nY esta mirada no es para la cámara: es como te estaba viendo a ti mientras se prendían las luces.\nAsí te veo siempre; esa vez nomás me cachaste.'},
+  19:{k:'musica',f:[15],t:'Bajito',m:'Esta foto me la mandaste tú: dormidita con tu peluche y tu horquilla de estrella. Es de mis favoritas y la tengo bien guardada.\nHoy, cuando ya te vayas a dormir, pon Hallelujah en la versión de Jeff Buckley. Hay canciones que dicen las cosas mejor que uno.'},
+  20:{k:'mencion',f:[11],t:'Mi número',m:'El 20 es mi número: yo cumplo el 20 de agosto. Faltan {M} días, por si quieres ir planeando. (Es broma… pero que no se te olvide.)\nAquí estoy yo viendo la nieve falsa del centro comercial, haciéndome el interesante.'},
+  21:{k:'carta',f:[21],t:'La noche más larga',m:'Hoy es el solsticio de invierno, la noche más larga del año: se acaba tu querido otoño y empieza el invierno de verdad.\nEste árbol gigante fue el 21 de noviembre, justo un mes antes. A tu lado, hasta la noche más larga se me hace corta.',firma:true},
+  22:{k:'recuerdo',f:[22,13],t:'Nevó (casi)',m:'21 de noviembre: nevó en el centro comercial. Era de mentiritas, pero la agarraste con las manos como si fuera de verdad.\nPara mí, esa cuenta como nuestra nevada.'},
+  23:{k:'pregunta',f:[10,16],t:'Una confesión',m:'Mañana es Nochebuena. Antes, una confesión: armar este calendario fue la excusa perfecta para pasarme horas viendo fotos tuyas.\nY una pregunta: ¿cuál fue tu momento favorito de este otoño? Dímelo hoy y yo te digo el mío.'},
+  24:{k:'carta',f:[0],t:'Feliz Nochebuena',m:'Este otoño me diste muchísimas cosas: cafés, galletas, nieve de mentiritas, un caballo, una esferita que guardo con mucho cariño, fotos movidas y abrazos largos.\nNo sé qué haya mañana en el árbol, pero el mejor regalo ya me lo diste.\nGracias por ser exactamente como eres. Te quiero muchísimo.',firma:true},
+  25:{k:'carta',f:'todas',t:'¡Feliz Navidad, Brenda!',m:'Se acabaron las puertitas, pero no lo que siento.\nAquí está todo nuestro otoño junto. Lo que sigue: tu 13 de mayo, mi 20 de agosto, otro otoño de los que te encantan y muchas Navidades más.\nEsta última puerta no se cierra nunca.',firma:true}
+};
+
+const ICO = {carta:'i-corazon',recuerdo:'i-foto',mencion:'i-fresa',musica:'i-nota',vale:'i-vale',pregunta:'i-sol'};
+const ETQ = {carta:'carta',recuerdo:'recuerdo',mencion:'un guiño',musica:'canción',vale:'vale por…',pregunta:'pregunta'};
+const ORDEN = [7,19,2,14,10,22,5,17,11,3,13,1,25,20,8,4,16,9,24,6,18,12,23,15,21];
+const ROT = [-3,2,-1.5,3,-2.5,1.5,-2,2.5,-1,3,-3,1,0,-2,2,1.5,-2.5,3,-1,2,-1.5,2.5,-3,1,-2];
+const pad = i => String(i).padStart(2,'0');
+const fotosDe = n => DIAS[n].f === 'todas' ? FECHA.map((_,i) => i) : DIAS[n].f;
+const $ = id => document.getElementById(id);
+
+const previa = location.hash === '#vista-previa';
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const abierta = n => previa || hoy >= new Date(ANIO,11,n);
+const esHoy = n => hoy.getFullYear()===ANIO && hoy.getMonth()===11 && hoy.getDate()===n;
+const dias = (a,b) => Math.round((b-a)/864e5);
+const hasta = (mes,dia) => { let d = new Date(hoy.getFullYear(),mes,dia); if (d < hoy) d = new Date(hoy.getFullYear()+1,mes,dia); return dias(hoy,d); };
+
+let vistas = [];
+try { vistas = JSON.parse(localStorage.getItem('adviento-brenda') || '[]'); } catch(e) {}
+const guardar = () => { try { localStorage.setItem('adviento-brenda', JSON.stringify(vistas)); } catch(e) {} };
+
+const faltan = dias(hoy, new Date(ANIO,11,25));
+const cnt = $('count');
+if (faltan > 1) cnt.innerHTML = 'faltan <b>' + faltan + ' días</b> para Navidad';
+else if (faltan === 1) cnt.innerHTML = '<b>mañana</b> es Navidad';
+else if (faltan === 0) cnt.innerHTML = '<b>¡hoy es Navidad!</b>';
+else cnt.textContent = 'todas las puertitas se quedan abiertas para siempre';
+
+const grid = $('grid');
+const pintar = () => {
+  grid.innerHTML = ORDEN.map((n,i) => {
+    const vista = vistas.includes(n) && abierta(n);
+    const cls = ['door','c'+((i+n)%4)];
+    if (esHoy(n) && !vista) cls.push('today');
+    if (vista) cls.push('open');
+    const fs = fotosDe(n);
+    const portada = n === 25 ? 26 : fs[0];
+    const inner = !vista ? n : (portada !== undefined
+      ? '<img src="fotos/t' + pad(portada) + '.jpg" alt="" loading="lazy"><span class="mini">' + n + '</span>'
+      : '<svg aria-hidden="true"><use href="#' + ICO[DIAS[n].k] + '"/></svg><span class="mini">' + n + '</span>');
+    return '<button class="' + cls.join(' ') + '" style="--r:' + ROT[i] + 'deg" data-n="' + n + '" aria-label="Día ' + n + (vista ? ', ya abierta' : '') + '">' + inner + '</button>';
+  }).join('');
+};
+pintar();
+
+const veil = $('veil'), card = $('card');
+let ultimo = null;
+const abrir = n => {
+  const d = DIAS[n];
+  const m = d.m.replace('{N}', hasta(4,13)).replace('{M}', hasta(7,20));
+  card.className = 'card' + (d.k === 'vale' ? ' vale' : '');
+  $('cmeta').textContent = n + ' de diciembre · ' + ETQ[d.k];
+  $('ct').textContent = d.t;
+  const fs = fotosDe(n);
+  if (d.f === 'todas') {
+    $('cpics').innerHTML = '<div class="mosaic">' + fs.map(i => '<img src="fotos/t' + pad(i) + '.jpg" alt="Foto del ' + (FECHA[i] || 'otoño') + '" loading="lazy">').join('') + '</div>';
+  } else if (fs.length) {
+    $('cpics').innerHTML = '<div class="pics">' + fs.map((i,j) =>
+      '<figure class="pol" style="--r:' + (j%2 ? 2 : -2) + 'deg"><span class="tape"></span><img src="fotos/f' + pad(i) + '.jpg" alt="Foto del ' + (FECHA[i] || 'otoño') + '">' +
+      '<figcaption>' + (FECHA[i] || '♥') + '</figcaption></figure>').join('') + '</div>' +
+      (fs.length > 1 ? '<p class="swipe">desliza para ver la otra →</p>' : '');
+  } else $('cpics').innerHTML = '';
+  $('cmsg').textContent = m;
+  $('csign').textContent = d.firma ? '— ' + FIRMA : (d.k === 'vale' ? 'válido solo para Brenda' : '');
+  veil.classList.add('on'); veil.setAttribute('aria-hidden','false');
+  card.scrollTop = 0;
+  $('close').focus();
+};
+const cerrar = () => {
+  veil.classList.remove('on'); veil.setAttribute('aria-hidden','true');
+  pintar();
+  if (ultimo) { const b = grid.querySelector('[data-n="' + ultimo + '"]'); if (b) b.focus(); }
+};
+
+let tt;
+const aviso = txt => { const t = $('toast'); t.textContent = txt; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2300); };
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('.door'); if (!b) return;
+  const n = +b.dataset.n;
+  if (!abierta(n)) {
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    aviso(dias(hoy, new Date(ANIO,11,n)) === 1 ? 'todavía no, Brenda… mañana' : 'todavía no, Brenda… el ' + n + ' de diciembre');
+    return;
+  }
+  if (!vistas.includes(n)) { vistas.push(n); guardar(); }
+  ultimo = n; abrir(n);
+});
+$('close').addEventListener('click', cerrar);
+veil.addEventListener('click', e => { if (e.target === veil) cerrar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && veil.classList.contains('on')) cerrar(); });
+window.addEventListener('hashchange', () => location.reload());
+
+// si las fotos no están en "fotos/", las busca en otras ubicaciones comunes
+const RUTAS = ['fotos/','Fotos/','','fotos/fotos/'];
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName !== 'IMG') return;
+  const i = +(img.dataset.alt || 0) + 1;
+  if (i >= RUTAS.length) return;
+  img.dataset.alt = i;
+  img.src = RUTAS[i] + img.getAttribute('src').split('/').pop();
+}, true);
+
+// hojas y nieve cayendo
+const COL = ['#e0793a','#b5562b','#d99a2b','#c4683a','#e27f9a'];
+$('fall').innerHTML = Array.from({length:12}, (_,i) => {
+  const l = (i*31)%100, dur = 11 + (i*5)%9, del = -((i*7)%19), s = 16 + (i*5)%14;
+  return '<i style="left:' + l + '%;width:' + s + 'px;height:' + s + 'px;color:' + COL[i%5] + ';animation-duration:' + dur + 's;animation-delay:' + del + 's"><svg><use href="#i-hoja"/></svg></i>';
+}).join('') + Array.from({length:10}, (_,i) => {
+  const l = (i*43+9)%100, dur = 8 + (i*3)%7, del = -((i*11)%13);
+  return '<b style="left:' + l + '%;animation-duration:' + dur + 's;animation-delay:' + del + 's"></b>';
+}).join('');
+}
+</script>
+</body>
+</html>
